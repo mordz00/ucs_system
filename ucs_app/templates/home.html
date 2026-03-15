@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %} 
+
+<main class="max-w-7xl mx-auto px-10 pt-20 pb-10 flex flex-col lg:flex-row items-center mt-10">
+        
+        <div class="lg:w-1/2 space-y-8">
+            <h1 class="text-4xl md:text-5xl font-tech leading-tight">
+                Urian Computer Society
+            </h1>
+            
+            <div class="space-y-6 text-gray-400 leading-relaxed text-lg max-w-xl">
+                <p>
+                    The Urian Computer Society (UCS) is a student organization dedicated to promoting 
+                    knowledge and skills in the field of information technology and computer science. 
+                    It provides students with opportunities to learn, collaborate, and develop their 
+                    technical abilities through workshops, seminars, and technology-related activities.
+                </p>
+                <p>
+                    UCS aims to support students in improving their programming, networking, and 
+                    problem-solving skills while building a strong community of future IT professionals.
+                </p>
+            </div>
+        </div>
+
+        <div class="lg:w-1/2 mt-12 lg:mt-0 relative flex justify-center">
+            <img src= "{% static 'img/banner.png' %}" alt="Tech Graphic" class="w-100% object-contain mr-20">
+            
+            <div class="absolute inset-0 bg-blue-500/10 blur-[120px] rounded-full -z-10"></div>
+        </div>
+
+    </main>
+{% comment %} <h1>Welcome to Urian Computer Society</h1>
+<a href="{% url 'workshops' %}">View Workshops</a> | 
+<a href="{% url 'register' %}">Apply for Membership</a> {% endcomment %}
+{% endblock content %}

@@ -1,0 +1,16 @@
+<nav class="flex items-center justify-between px-2 py-6 max-w-7xl mx-auto">
+        <div class="text-lg font-tech tracking-widest uppercase fw-bold">
+            Urian Computer Society
+        </div>
+        
+        <div class="hidden md:flex space-x-10 text-sm font-medium text-gray-300">
+            <a href="{% url 'home' %}" class="hover:text-white transition">Home</a>
+            <a href="{% url 'workshops' %}" class="hover:text-white transition">Workshop</a>
+            <a href="{% url 'about us' %}" class="hover:text-white transition">About Us</a>
+            <a href="{% url 'contact us' %}" class="hover:text-white transition">Contact Us</a>
+        </div>
+
+        <button class="bg-[#007cc4] hover:bg-[#005f96] text-white px-8 py-2 rounded-lg font-semibold transition">
+            Register
+        </button>
+    </nav>

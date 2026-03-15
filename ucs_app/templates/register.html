@@ -1,0 +1,8 @@
+<h2>Apply for UCS Membership</h2>
+<form method="post">{% csrf_token %}
+    Username: <input type="text" name="student" required><br>
+    Course: <input type="text" name="course" required><br>
+    Year Level: <input type="text" name="year_level" required><br>
+    Email: <input type="email" name="email" required><br>
+    <button type="submit">Submit</button>
+</form>

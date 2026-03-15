@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section id="workshop" class="py-20 px-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto text-center">
+        <h2 class="text-3xl font-tech tracking-widest mb-6">Workshop</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto mb-16">
+            Learn new skills and explore technology through our workshops organized by the Urian Computer Society.
+        </p>
+
+        <!-- CHANGED max width -->
+        <div class="relative h-[550px] max-w-5xl mx-auto flex items-center justify-center" id="card-stack">
+            
+            <!-- RIGHT CARD -->
+            <div id="card-2" class="absolute w-[320px] bg-[#3d4246] rounded-2xl shadow-2xl overflow-hidden transition-all duration-500 transform translate-x-[260px] scale-90 z-0 opacity-70">
+                <img src="{% static 'img/wordpress.jpg' %}" class="w-full h-48 object-cover" alt="Workshop">
+                <div class="p-8 text-left text-black">
+                    <h3 class="font-bold text-xl mb-4">Level up with WordPress</h3>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <p>📅 March 19, 2026 | 8:00 AM - 11:00 AM</p>
+                        <p>📍 Computer Laboratory 8</p>
+                    </div>
+                    <p class="mt-4 text-xs italic text-gray-500">
+                        Boost your skil in building, designing and managing websites efficiently.
+                    </p>
+                    <button class="w-full mt-8 bg-[#007cc4] hover:bg-[#005f96] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition">
+                        Register Now <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="card-3" class="absolute w-[320px] bg-[#3d4246] rounded-2xl shadow-2xl overflow-hidden transition-all duration-500 transform translate-x-[290px] scale-90 z-0 opacity-70">
+                <img src="{% static 'img/wordpress.jpg' %}" class="w-full h-48 object-cover" alt="Workshop">
+                <div class="p-8 text-left text-black">
+                    <h3 class="font-bold text-xl mb-4">Level up with WordPress</h3>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <p>📅 March 19, 2026 | 8:00 AM - 11:00 AM</p>
+                        <p>📍 Computer Laboratory 8</p>
+                    </div>
+                    <p class="mt-4 text-xs italic text-gray-500">
+                        Boost your skil in building, designing and managing websites efficiently.
+                    </p>
+                    <button class="w-full mt-8 bg-[#007cc4] hover:bg-[#005f96] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition">
+                        Register Now <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CENTER CARD -->
+            <div id="card-1" class="absolute w-[340px] bg-white rounded-2xl shadow-2xl overflow-hidden transition-all duration-500 transform translate-x-0 z-10 cursor-pointer">
+                <img src="{% static "img/ai.jpg" %}" class="w-full h-48 object-cover" alt="Workshop">
+                <div class="p-8 text-left text-black">
+                    <h3 class="font-bold text-xl mb-4">The Future is Now: Navigating the AI Automation Revolution in IT</h3>
+                    <div class="space-y-3 text-sm font-medium text-gray-600">
+                        <p class="flex items-center gap-2"><span>📅</span> October 4, 2025 | 8:00 AM - 12:00 PM</p>
+                        <p class="flex items-center gap-2"><span>📍</span> AVR 1</p>
+                    </div>
+                    <p class="mt-4 text-xs italic text-gray-500">
+                        This event is your chance to discover how automation and technology are shaping tomorrow.
+                    </p>
+                    <button class="w-full mt-8 bg-[#007cc4] hover:bg-[#005f96] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition">
+                        Register Now <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    const card1 = document.getElementById('card-1');
+    const card2 = document.getElementById('card-2');
+    let isFront = true;
+
+    function swapCards() {
+        if (isFront) {
+
+            // move center card to LEFT
+            card1.classList.add('-translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
+            card1.classList.remove('translate-x-0', 'z-10', 'bg-white');
+
+            // bring right card to CENTER
+            card2.classList.remove('translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
+            card2.classList.add('translate-x-0', 'z-10', 'bg-white', 'text-black');
+
+        } else {
+
+            // reset center card
+            card1.classList.remove('-translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
+            card1.classList.add('translate-x-0', 'z-10', 'bg-white');
+
+            // send card2 back to RIGHT
+            card2.classList.add('translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
+            card2.classList.remove('translate-x-0', 'z-10', 'bg-white');
+
+        }
+
+        isFront = !isFront;
+    }
+
+    card1.addEventListener('click', swapCards);
+    card2.addEventListener('click', swapCards);
+</script>
+
+{% endblock content %}
+{% comment %} <h2>Available Workshops</h2>
+<ul>
+{% for w in workshops %}
+    <li>{{ w.title }} - {{ w.date }}
+        <a href="{% url 'register_workshop' w.id %}">Register</a>
+    </li>
+{% endfor %}
+</ul> {% endcomment %}
