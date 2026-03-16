@@ -1,4 +1,4 @@
-#!/home/mordz/ucs/venv/bin/python3
+#!/home/x/ucs_system/venv/bin/python3
 # -*- coding: utf-8 -*-
 import re
 import sys

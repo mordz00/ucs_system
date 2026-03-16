@@ -29,7 +29,7 @@
                 </div>
             </div>
 
-            <div id="card-3" class="absolute w-[320px] bg-[#3d4246] rounded-2xl shadow-2xl overflow-hidden transition-all duration-500 transform translate-x-[290px] scale-90 z-0 opacity-70">
+            <div id="card-3" class="absolute w-[320px] bg-[#3d4246] rounded-2xl shadow-2xl overflow-hidden transition-all duration-500 transform translate-x-[260px] scale-90 z-0 opacity-70">
                 <img src="{% static 'img/wordpress.jpg' %}" class="w-full h-48 object-cover" alt="Workshop">
                 <div class="p-8 text-left text-black">
                     <h3 class="font-bold text-xl mb-4">Level up with WordPress</h3>
@@ -69,38 +69,71 @@
 </section>
 
 <script>
-    const card1 = document.getElementById('card-1');
-    const card2 = document.getElementById('card-2');
-    let isFront = true;
+const card1 = document.getElementById("card-1");
+const card2 = document.getElementById("card-2");
+const card3 = document.getElementById("card-3");
 
-    function swapCards() {
-        if (isFront) {
+let position = {
+    left: null,
+    center: card1,
+    right: card2
+};
 
-            // move center card to LEFT
-            card1.classList.add('-translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
-            card1.classList.remove('translate-x-0', 'z-10', 'bg-white');
+function updateCards(){
 
-            // bring right card to CENTER
-            card2.classList.remove('translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
-            card2.classList.add('translate-x-0', 'z-10', 'bg-white', 'text-black');
+    const cards = [card1, card2, card3];
 
-        } else {
+    cards.forEach(card=>{
+        card.style.opacity = "0.7";
+        card.style.zIndex = "1";
+    });
 
-            // reset center card
-            card1.classList.remove('-translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
-            card1.classList.add('translate-x-0', 'z-10', 'bg-white');
-
-            // send card2 back to RIGHT
-            card2.classList.add('translate-x-[260px]', 'scale-90', 'z-0', 'opacity-70', 'bg-[#3d4246]');
-            card2.classList.remove('translate-x-0', 'z-10', 'bg-white');
-
-        }
-
-        isFront = !isFront;
+    if(position.left){
+        position.left.style.transform = "translateX(-260px) scale(.9)";
+        position.left.style.zIndex = "5";
     }
 
-    card1.addEventListener('click', swapCards);
-    card2.addEventListener('click', swapCards);
+    if(position.center){
+        position.center.style.transform = "translateX(0) scale(1)";
+        position.center.style.zIndex = "10";
+        position.center.style.opacity = "1";
+    }
+
+    if(position.right){
+        position.right.style.transform = "translateX(260px) scale(.9)";
+        position.right.style.zIndex = "5";
+    }
+}
+
+function moveToCenter(card){
+
+    if(card === position.center) return;
+
+    if(card === position.right){
+        position.left = position.center;
+        position.center = position.right;
+        position.right = cards.find(c => c !== position.left && c !== position.center);
+    }
+
+    if(card === position.left){
+        position.right = position.center;
+        position.center = position.left;
+        position.left = cards.find(c => c !== position.right && c !== position.center);
+    }
+
+    updateCards();
+}
+
+const cards = [card1, card2, card3];
+
+card1.addEventListener("click", ()=>moveToCenter(card1));
+card2.addEventListener("click", ()=>moveToCenter(card2));
+card3.addEventListener("click", ()=>moveToCenter(card3));
+
+position.right = card2;
+position.left = card3;
+
+updateCards();
 </script>
 
 {% endblock content %}

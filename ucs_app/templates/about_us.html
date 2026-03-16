@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  .about-title{
+        font-weight:600;
+        letter-spacing:1px;
+    }
+
+    .section-title{
+        font-weight:600;
+        margin-top:25px;
+    }
+
+    .about-text{
+        color:#cfcfcf;
+        font-size:15px;
+        line-height:1.6;
+    }
+
+    .text-section{
+        padding-left:40px;
+    }
+
+    .about-img img{
+        border-radius:15px;
+        width:50%;
+    }
+
+    .image-align{
+        display: flex;
+        justify-content: flex-end;
+        margin-top:50px; /* aligns image with Vision */
+    }
+</style>
+
+
+<div class="container py-5">
+
+    <!-- ABOUT HEADER -->
+    <div class="text-center mb-5">
+        <h2 class="about-title">About Us</h2>
+
+        <p class="about-text col-md-7 mx-auto">
+            An academic organization under the Computer Studies Program. 
+            It aims to enrich students’ understanding of technology while 
+            fostering an enjoyable learning environment.
+        </p>
+    </div>
+
+
+    <div class="row">
+
+    <!-- LEFT TEXT -->
+    <div class="col-lg-7 text-section">
+
+        <h4 class="section-title">Vision</h4>
+        <p class="about-text">
+            The Urian Computer Society aims to build a community of innovative 
+            and skilled IT students who are prepared to contribute to the 
+            advancement of technology and the digital world.
+        </p>
+
+        <h4 class="section-title">Mission</h4>
+        <p class="about-text">
+            The mission of UCS is to provide students with opportunities to 
+            learn, explore, and develop technical skills through workshops, 
+            collaborative projects, and technology-focused activities.
+        </p>
+
+        <h4 class="section-title">Objective</h4>
+        <p class="about-text">
+            Our objective is to cultivate a welcoming and encouraging 
+            community, dedicated to knowledge sharing, collaborative 
+            problem-solving, and exploration of the new terms of technology.
+        </p>
+
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="col-lg-5 image-align">
+        <div class="about-img shadow">
+            <img src="{% static 'img/about_us.jpg' %}" class="img-fluid" alt="General Assembly">
+        </div>
+    </div>
+
+
+
+</div>
+
+{% endblock content %}
