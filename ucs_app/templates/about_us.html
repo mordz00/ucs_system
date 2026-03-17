@@ -3,14 +3,10 @@
 {% block content %}
 
 <style>
-  .about-title{
+
+    .about-title{
         font-weight:600;
         letter-spacing:1px;
-    }
-
-    .section-title{
-        font-weight:600;
-        margin-top:25px;
     }
 
     .about-text{
@@ -19,74 +15,97 @@
         line-height:1.6;
     }
 
-    .text-section{
-        padding-left:40px;
+    /* cards */
+
+    .info-card{
+        background:#111;
+        padding:20px;
+        border-radius:12px;
+        margin-bottom:20px;
+        transition:0.3s;
     }
 
-    .about-img img{
-        border-radius:15px;
-        width:50%;
+    .info-card:hover{
+        transform:translateY(-5px);
+        box-shadow:0 8px 20px rgba(0,0,0,0.4);
     }
 
-    .image-align{
-        display: flex;
-        justify-content: flex-end;
-        margin-top:50px; /* aligns image with Vision */
+    .section-title{
+        font-weight:600;
+        margin-bottom:10px;
     }
+
 </style>
 
 
-<div class="container py-5">
+<div class="max-w-6xl mx-auto px-6 py-20">
 
-    <!-- ABOUT HEADER -->
-    <div class="text-center mb-5">
-        <h2 class="about-title">About Us</h2>
+    <!-- HEADER -->
+    <div class="text-center mb-16">
+        <h2 class="text-3xl font-semibold mb-4">About Us</h2>
 
-        <p class="about-text col-md-7 mx-auto">
-            An academic organization under the Computer Studies Program. 
-            It aims to enrich students’ understanding of technology while 
+        <p class="text-gray-400 max-w-2xl mx-auto">
+            An academic organization under the Computer Studies Program.
+            It aims to enrich students’ understanding of technology while
             fostering an enjoyable learning environment.
         </p>
     </div>
 
 
-    <div class="row">
+    <div class="grid md:grid-cols-2 gap-14 items-start">
 
-    <!-- LEFT TEXT -->
-    <div class="col-lg-7 text-section">
+        <!-- LEFT CONTENT -->
+        <div class="space-y-8">
 
-        <h4 class="section-title">Vision</h4>
-        <p class="about-text">
-            The Urian Computer Society aims to build a community of innovative 
-            and skilled IT students who are prepared to contribute to the 
-            advancement of technology and the digital world.
-        </p>
+            <!-- Vision -->
+            <div class="bg-zinc-900 p-6 rounded-xl shadow hover:shadow-xl transition">
 
-        <h4 class="section-title">Mission</h4>
-        <p class="about-text">
-            The mission of UCS is to provide students with opportunities to 
-            learn, explore, and develop technical skills through workshops, 
-            collaborative projects, and technology-focused activities.
-        </p>
+                <h3 class="text-xl font-semibold mb-2">Vision</h3>
 
-        <h4 class="section-title">Objective</h4>
-        <p class="about-text">
-            Our objective is to cultivate a welcoming and encouraging 
-            community, dedicated to knowledge sharing, collaborative 
-            problem-solving, and exploration of the new terms of technology.
-        </p>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    The Urian Computer Society aims to build a community of
+                    innovative and skilled IT students who are prepared to
+                    contribute to the advancement of technology and the
+                    digital world.
+                </p>
+            </div>
 
-    </div>
 
-    <!-- RIGHT IMAGE -->
-    <div class="col-lg-5 image-align">
-        <div class="about-img shadow">
-            <img src="{% static 'img/about_us.jpg' %}" class="img-fluid" alt="General Assembly">
+            <!-- Mission -->
+            <div class="bg-zinc-900 p-6 rounded-xl shadow hover:shadow-xl transition">
+
+                <h3 class="text-xl font-semibold mb-2">Mission</h3>
+
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    The mission of UCS is to provide students with opportunities
+                    to learn, explore, and develop technical skills through
+                    workshops, collaborative projects, and technology-focused
+                    activities.
+                </p>
+            </div>
+
+
+            <!-- Objective -->
+            <div class="bg-zinc-900 p-6 rounded-xl shadow hover:shadow-xl transition">
+
+                <h3 class="text-xl font-semibold mb-2">Objective</h3>
+
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Our objective is to cultivate a welcoming and encouraging
+                    community dedicated to knowledge sharing, collaborative
+                    problem-solving, and exploration of new technologies.
+                </p>
+            </div>
+
         </div>
+
+
+        <!-- RIGHT IMAGE -->
+        <div>
+            <img src="{% static 'img/about_us.jpg' %}"
+                 class="rounded-2xl shadow-xl w-full object-cover">
+        </div>
+
     </div>
-
-
-
 </div>
-
 {% endblock content %}

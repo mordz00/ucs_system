@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{%load static %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-20 text-white">
+
+  <div class="text-center mb-12">
+    <h2 class="text-2xl font-semibold mb-2">Contact Us</h2>
+    <p class="text-gray-400 max-w-xl mx-auto text-sm">
+      If you have questions or would like to learn more about the Urian Computer Society, feel free to contact us.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-16 items-start">
+
+    <!-- LEFT CONTACT INFO -->
+    <div class="space-y-10 mt-10">
+
+      <div class="flex items-center gap-4">
+        <div class="bg-gray-800 rounded-lg p-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin-icon lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold">Location:</p>
+          <p class="text-gray-400 text-sm">FSUU Computer Studies Program</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="bg-gray-800 rounded-lg p-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-icon lucide-phone"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold">Phone:</p>
+          <p class="text-gray-400 text-sm">+63 900 000 0000</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="bg-gray-800 rounded-lg p-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-icon lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold">Gmail:</p>
+          <p class="text-gray-400 text-sm">ucs@gmail.com</p>
+        </div>
+      </div>
+
+    <h2 class="text-2xl font-semibold mb-2">Follow Us</h2>
+
+    <div class="flex items-center gap-4">
+        <div class="bg-gray-800 rounded-lg p-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook-icon lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <div>
+          <p class="font-semibold">Facebook</p>
+          <p class="text-gray-400 text-sm">Urian Computer Society</p>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- RIGHT CONTACT FORM -->
+    <form class="bg-white rounded-lg p-8 shadow-lg text-black w-full mx-auto" method="POST" action="/contact/submit/">
+
+      <h3 class="text-xl font-semibold mb-6">Send Us a Message</h3>
+
+      <label for="name" class="block text-sm font-medium mb-1">Full Name</label>
+      <input type="text" id="name" name="name" required
+             class="w-full border border-gray-300 rounded-md p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+      <label for="email" class="block text-sm font-medium mb-1">Email</label>
+      <input type="email" id="email" name="email" required
+             class="w-full border border-gray-300 rounded-md p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+      <label for="subject" class="block text-sm font-medium mb-1">Subject</label>
+      <input type="text" id="subject" name="subject"
+             class="w-full border border-gray-300 rounded-md p-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+      <label for="message" class="block text-sm font-medium mb-1">Message</label>
+      <textarea id="message" name="message" rows="4" required
+                class="w-full border border-gray-300 rounded-md p-2 mb-6 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
+        Submit
+      </button>
+
+    </form>
+    <footer class="text-white py-6 mt-10 flex justify-center">
+      <div class="container mx-auto px-4 text-center">
+        <p>&copy; 2023 Urian Computer Society. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+{% endblock content %}
